@@ -1,4 +1,4 @@
-package net.starwhite.starrestart;
+package net.leizik.starrestart;
 
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
