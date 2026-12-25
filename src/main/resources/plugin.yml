@@ -1,6 +1,6 @@
 name: StarRestart
 version: '${project.version}'
-main: net.starwhite.starrestart.StarRestart
+main: net.leizik.starrestart.StarRestart
 api-version: '1.16'
 folia-supported: true
 author: _Leizik_
