@@ -48,7 +48,13 @@ public final class StarRestart extends JavaPlugin implements TabCompleter {
 
     private void printStartupBanner() {
         String version = getDescription().getVersion();
-        String coreMode = SchedulerAdapter.isFolia() ? "§dFolia (Multi-Threaded)" : "§bPaper / Spigot";
+        boolean isFolia = false;
+        try {
+            Class.forName("io.papermc.paper.threadedregions.RegionizedServer");
+            isFolia = true;
+        } catch (ClassNotFoundException ignored) {}
+
+        String coreMode = isFolia ? "§dFolia (Multi-Threaded)" : "§bPaper / Spigot";
 
         var c = Bukkit.getConsoleSender();
         c.sendMessage("§8§m=======================================================");
@@ -198,7 +204,7 @@ public final class StarRestart extends JavaPlugin implements TabCompleter {
 
         @Override
         public @NotNull String getVersion() {
-            return getDescription().getVersion();
+            return StarRestart.this.getDescription().getVersion();
         }
 
         @Override
