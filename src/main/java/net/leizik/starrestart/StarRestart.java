@@ -196,7 +196,7 @@ public final class StarRestart extends JavaPlugin implements TabCompleter {
 
         @Override
         public @NotNull String getAuthor() {
-            return "StarWhite";
+            return "_Leizik_";
         }
 
         @Override
