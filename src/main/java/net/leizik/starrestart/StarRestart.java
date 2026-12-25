@@ -23,7 +23,6 @@ public final class StarRestart extends JavaPlugin implements TabCompleter {
     private FileConfiguration soundsConfig;
 
     @Override
-    @Override
     public void onEnable() {
         saveDefaultConfig();
         loadCustomConfigs();
@@ -59,13 +58,11 @@ public final class StarRestart extends JavaPlugin implements TabCompleter {
         c.sendMessage("   §b§l___) | || (_| | |  §3§l|  _ <  __/\\__ \\ || (_| | |  | |_ ");
         c.sendMessage("  §b§l|____/ \\__\\__,_|_|  §3§l|_| \\_\\___||___/\\__\\__,_|_|   \\__|");
         c.sendMessage("");
-        c.sendMessage("  §7Версия: §f" + version + "   §8|   §7Разработчик: §e§l" + author);
+        c.sendMessage("  §7Версия: §f" + version + "   §8|   §7Разработчик: §e§l_Leizik_");
         c.sendMessage("  §7Режим ядра: " + coreMode);
         c.sendMessage("  §7Статус: §a§lУспешно запущен и готов к работе!");
         c.sendMessage("§8§m=======================================================");
     }
-
-    
 
     @Override
     public void onDisable() {
