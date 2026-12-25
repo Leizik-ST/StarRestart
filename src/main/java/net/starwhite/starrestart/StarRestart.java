@@ -1,4 +1,4 @@
-package net.starwhite.starrestart;
+package net.leizik.starrestart;
 
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
 import org.bukkit.Bukkit;
@@ -23,6 +23,7 @@ public final class StarRestart extends JavaPlugin implements TabCompleter {
     private FileConfiguration soundsConfig;
 
     @Override
+    @Override
     public void onEnable() {
         saveDefaultConfig();
         loadCustomConfigs();
@@ -42,7 +43,29 @@ public final class StarRestart extends JavaPlugin implements TabCompleter {
         if (Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {
             new PapiHook().register();
         }
+
+        printStartupBanner();
     }
+
+    private void printStartupBanner() {
+        String version = getDescription().getVersion();
+        String coreMode = SchedulerAdapter.isFolia() ? "§dFolia (Multi-Threaded)" : "§bPaper / Spigot";
+
+        var c = Bukkit.getConsoleSender();
+        c.sendMessage("§8§m=======================================================");
+        c.sendMessage("   §b§l____  _             §3§l____           _             _   ");
+        c.sendMessage("  §b§l/ ___|| |_ __ _ _ __§3§l|  _ \\ ___  ___| |_ __ _ _ __| |_ ");
+        c.sendMessage("  §b§l\\___ \\| __/ _` | '__§3§l| |_) / _ \\/ __| __/ _` | '__| __|");
+        c.sendMessage("   §b§l___) | || (_| | |  §3§l|  _ <  __/\\__ \\ || (_| | |  | |_ ");
+        c.sendMessage("  §b§l|____/ \\__\\__,_|_|  §3§l|_| \\_\\___||___/\\__\\__,_|_|   \\__|");
+        c.sendMessage("");
+        c.sendMessage("  §7Версия: §f" + version + "   §8|   §7Разработчик: §e§l" + author);
+        c.sendMessage("  §7Режим ядра: " + coreMode);
+        c.sendMessage("  §7Статус: §a§lУспешно запущен и готов к работе!");
+        c.sendMessage("§8§m=======================================================");
+    }
+
+    
 
     @Override
     public void onDisable() {
