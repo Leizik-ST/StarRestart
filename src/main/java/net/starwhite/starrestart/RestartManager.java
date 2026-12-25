@@ -1,4 +1,4 @@
-package net.starwhite.starrestart;
+package net.leizik.starrestart;
 
 import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
