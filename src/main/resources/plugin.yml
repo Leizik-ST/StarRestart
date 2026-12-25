@@ -1,0 +1,19 @@
+name: StarRestart
+version: '${project.version}'
+main: net.starwhite.starrestart.StarRestart
+api-version: '1.16'
+folia-supported: true
+author: StarWhite
+softdepend: [PlaceholderAPI, Essentials, CMI]
+description: High-performance automatic server restart plugin.
+
+commands:
+  starrestart:
+    description: Управление авторестартом сервера
+    permission: starrestart.admin
+    aliases: [sr, srestart, autorestart]
+
+permissions:
+  starrestart.admin:
+    description: Полный доступ к командам StarRestart
+    default: op
