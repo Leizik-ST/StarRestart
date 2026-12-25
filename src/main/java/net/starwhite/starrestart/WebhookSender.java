@@ -1,4 +1,4 @@
-package net.starwhite.starrestart;
+package net.leizik.starrestart;
 
 import java.net.URI;
 import java.net.http.HttpClient;
