@@ -3,7 +3,7 @@ version: '${project.version}'
 main: net.starwhite.starrestart.StarRestart
 api-version: '1.16'
 folia-supported: true
-author: StarWhite
+author: _Leizik_
 softdepend: [PlaceholderAPI, Essentials, CMI]
 description: High-performance automatic server restart plugin.
 
