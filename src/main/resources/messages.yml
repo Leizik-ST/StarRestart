@@ -11,7 +11,7 @@ prefix: "<gradient:#42eaff:#7d8cff><bold>StarRestart</bold></gradient> <dark_gra
 broadcast: "{prefix}<yellow>Перезагрузка сервера через <red><bold>{time}</bold></yellow>!"
 
 # Полоска текста над инвентарем (появляется за 15 секунд до рестарта)
-actionbar: "<red>⚠️ Перезагрузка сервера через: <bold>{time}</bold>"
+actionbar: "<red>Перезагрузка сервера через: <bold>{time}</bold>"
 
 # Текст внутри верхнего BossBar (поддерживает градиенты)
 bossbar: "<gradient:#ff4e50:#f9d423><bold>Внимание!</bold></gradient> <gray>Рестарт через:</gray> <yellow><bold>{time}</bold></yellow>"
