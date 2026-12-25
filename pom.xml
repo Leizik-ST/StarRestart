@@ -6,7 +6,7 @@
 
     <groupId>net.leizik</groupId>
     <artifactId>StarRestart</artifactId>
-    <version>1.4.0</version>
+    <version>1.0.0</version>
     <packaging>jar</packaging>
 
     <name>StarRestart</name>
