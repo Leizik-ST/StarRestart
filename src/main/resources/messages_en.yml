@@ -1,0 +1,73 @@
+# ============================================================================ #
+#                                                                              #
+#                     ★ StarRestart — Messages (English) ★                    #
+#   Supports MiniMessage (<gradient:#ff0000:#ffff00>Text</gradient>)           #
+#   Supports Legacy & HEX codes (&c, &l, &#FF5555)                             #
+#   Placeholders: {prefix} — plugin prefix | {time} — remaining time           #
+#                                                                              #
+# ============================================================================ #
+
+prefix: "<gradient:#42eaff:#7d8cff><bold>StarRestart</bold></gradient> <dark_gray>»</dark_gray> "
+
+
+# ---------------------------------------------------------------------------- #
+#  [1] PLAYER NOTIFICATIONS                                                    #
+# ---------------------------------------------------------------------------- #
+# Chat broadcast sent at intervals defined in config.yml
+broadcast: "{prefix}<yellow>Server will restart in <red><bold>{time}</bold></yellow>!"
+
+# ActionBar displayed above the hotbar during the final 15 seconds
+actionbar: "<red>Server restarting in: <bold>{time}</bold>"
+
+# Top BossBar text (supports full MiniMessage gradients)
+bossbar: "<gradient:#ff4e50:#f9d423><bold>Attention!</bold></gradient> <gray>Restart in:</gray> <yellow><bold>{time}</bold></yellow>"
+
+# Large screen titles shown during the final seconds
+title:
+  main: "<gradient:#ff4e50:#f9d423><bold>RESTART IN {time}</bold></gradient>"
+  sub: "<gray>Save your items, prepare for restart!</gray>"
+
+# Chat broadcast when Smart Delay postpones a scheduled restart
+delayed: "{prefix}<gold>Restart has been delayed by <yellow>{time}</yellow> due to high online.</gold>"
+
+# Disconnect screen shown if a player is still online at shutdown
+kick-message: "<gradient:#ff4e50:#f9d423><bold>StarRestart</bold></gradient>\n\n<white>The server is undergoing a scheduled restart.\nPlease rejoin in 1-2 minutes!</white>"
+
+
+# ---------------------------------------------------------------------------- #
+#  [2] TIME FORMATTING                                                         #
+# ---------------------------------------------------------------------------- #
+time-format:
+  hours: "h "
+  minutes: "m "
+  seconds: "s"
+  not-scheduled: "not scheduled"
+  none: "None"
+
+
+# ---------------------------------------------------------------------------- #
+#  [3] ADMIN COMMAND RESPONSES (/sr)                                           #
+# ---------------------------------------------------------------------------- #
+commands:
+  cancelled: "{prefix}<green>Restart countdown has been cancelled.</green>"
+  started: "{prefix}<green>Restart timer started for <yellow>{time}</yellow>.</green>"
+  added-time: "{prefix}<green>Added <yellow>{time}</yellow> to the restart timer.</green>"
+  status: "{prefix}<gray>Time until next restart: <yellow>{time}</yellow>."
+  no-permission: "{prefix}<red>You do not have permission to execute this command.</red>"
+  reloaded: "{prefix}<green>All configuration files successfully reloaded.</green>"
+  usage: "{prefix}<gray>Commands: <yellow>/sr now | start [sec] | delay [sec] | stop | time | reload</yellow>"
+
+
+# ---------------------------------------------------------------------------- #
+#  [4] DISCORD WEBHOOK EMBEDS                                                  #
+# ---------------------------------------------------------------------------- #
+discord:
+  username: "StarRestart"
+  color-warning: 16753920 # Orange sidebar color (decimal HEX)
+  color-restart: 16724787 # Red sidebar color (decimal HEX)
+  timer-started:
+    title: "⏳ Restart Timer Started"
+    description: "The server will restart in **{time}**."
+  restarting-now:
+    title: "🔄 Server Restarting Now"
+    description: "Saving data and restarting. Active online: **{online}**."
