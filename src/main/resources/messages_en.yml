@@ -38,9 +38,9 @@ kick-message: "<gradient:#ff4e50:#f9d423><bold>StarRestart</bold></gradient>\n\n
 #  [2] TIME FORMATTING                                                         #
 # ---------------------------------------------------------------------------- #
 time-format:
-  hours: " h "
-  minutes: " m "
-  seconds: " s "
+  hours: "h "
+  minutes: "m "
+  seconds: "s "
   not-scheduled: "not scheduled"
   none: "None"
 
