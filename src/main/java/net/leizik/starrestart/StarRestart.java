@@ -13,6 +13,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.io.File;
 import java.util.List;
+import java.util.Locale;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -55,6 +56,7 @@ public final class StarRestart extends JavaPlugin implements TabCompleter {
         } catch (ClassNotFoundException ignored) {}
 
         String coreMode = isFolia ? "§dFolia (Multi-Threaded)" : "§bPaper / Spigot";
+        String lang = getConfig().getString("language", "en").toUpperCase(Locale.ROOT);
 
         var c = Bukkit.getConsoleSender();
         c.sendMessage("§8§m=======================================================");
@@ -64,9 +66,9 @@ public final class StarRestart extends JavaPlugin implements TabCompleter {
         c.sendMessage("   §b§l___) | || (_| | |  §3§l|  _ <  __/\\__ \\ || (_| | |  | |_ ");
         c.sendMessage("  §b§l|____/ \\__\\__,_|_|  §3§l|_| \\_\\___||___/\\__\\__,_|_|   \\__|");
         c.sendMessage("");
-        c.sendMessage("  §7Версия: §f" + version + "   §8|   §7Разработчик: §e§l_Leizik_");
-        c.sendMessage("  §7Режим ядра: " + coreMode);
-        c.sendMessage("  §7Статус: §a§lУспешно запущен и готов к работе!");
+        c.sendMessage("  §7Version: §f" + version + "   §8|   §7Developer: §e§l_Leizik_");
+        c.sendMessage("  §7Platform: " + coreMode + "   §8|   §7Language: §f" + lang);
+        c.sendMessage("  §7Status: §a§lEnabled and ready!");
         c.sendMessage("§8§m=======================================================");
     }
 
@@ -79,8 +81,21 @@ public final class StarRestart extends JavaPlugin implements TabCompleter {
     }
 
     public void loadCustomConfigs() {
-        messagesConfig = loadFile("messages.yml");
+        saveIfNotExists("messages_en.yml");
+        saveIfNotExists("messages_ru.yml");
+
+        String lang = getConfig().getString("language", "en").toLowerCase(Locale.ROOT);
+        String fileName = lang.equals("ru") ? "messages_ru.yml" : "messages_en.yml";
+
+        messagesConfig = loadFile(fileName);
         soundsConfig = loadFile("sounds.yml");
+    }
+
+    private void saveIfNotExists(String name) {
+        File file = new File(getDataFolder(), name);
+        if (!file.exists()) {
+            saveResource(name, false);
+        }
     }
 
     private FileConfiguration loadFile(String name) {
@@ -117,10 +132,10 @@ public final class StarRestart extends JavaPlugin implements TabCompleter {
             return true;
         }
 
-        switch (args[0].toLowerCase()) {
+        switch (args[0].toLowerCase(Locale.ROOT)) {
             case "now":
                 manager.setCountdown(5);
-                TextAdapter.sendMessage(sender, msg("commands.started", "5 сек."));
+                TextAdapter.sendMessage(sender, msg("commands.started", manager.formatTime(5)));
                 break;
             case "start": {
                 Integer sec = parsePositiveInt(args);
@@ -150,7 +165,7 @@ public final class StarRestart extends JavaPlugin implements TabCompleter {
             case "time":
             case "status": {
                 int left = manager.getSecondsLeft();
-                String text = left >= 0 ? manager.formatTime(left) : "не запланирован";
+                String text = left >= 0 ? manager.formatTime(left) : messagesConfig.getString("time-format.not-scheduled", "not scheduled");
                 TextAdapter.sendMessage(sender, msg("commands.status", text));
                 break;
             }
@@ -182,7 +197,7 @@ public final class StarRestart extends JavaPlugin implements TabCompleter {
         if (!sender.hasPermission("starrestart.admin")) return List.of();
         if (args.length == 1) {
             return Stream.of("now", "start", "delay", "stop", "time", "reload")
-                    .filter(s -> s.startsWith(args[0].toLowerCase()))
+                    .filter(s -> s.startsWith(args[0].toLowerCase(Locale.ROOT)))
                     .collect(Collectors.toList());
         }
         if (args.length == 2 && (args[0].equalsIgnoreCase("start") || args[0].equalsIgnoreCase("delay"))) {
@@ -216,7 +231,7 @@ public final class StarRestart extends JavaPlugin implements TabCompleter {
         public String onRequest(OfflinePlayer player, @NotNull String params) {
             int left = manager.getSecondsLeft();
             if (params.equalsIgnoreCase("time")) {
-                return left >= 0 ? manager.formatTime(left) : "Нет";
+                return left >= 0 ? manager.formatTime(left) : messagesConfig.getString("time-format.none", "None");
             }
             if (params.equalsIgnoreCase("seconds")) {
                 return String.valueOf(Math.max(0, left));
