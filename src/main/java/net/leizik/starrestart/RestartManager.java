@@ -86,7 +86,7 @@ public class RestartManager implements Listener {
             try {
                 schedule.add(LocalTime.parse(entry, formatter));
             } catch (Exception e) {
-                plugin.getLogger().warning("Неверный формат времени в schedule: " + entry);
+                plugin.getLogger().warning("Invalid time format in schedule: " + entry);
             }
         }
 
@@ -172,7 +172,7 @@ public class RestartManager implements Listener {
                         double[] tps = (double[]) getTpsMethod.invoke(null);
                         if (tps[0] < minTps) {
                             if (++lowTpsDrops >= maxDrops && manualCountdown < 0) {
-                                plugin.getLogger().severe("[TPS Watchdog] Обнаружен низкий TPS (" + String.format("%.2f", tps[0]) + "). Запуск экстренного рестарта.");
+                                plugin.getLogger().severe("[TPS Watchdog] Critical TPS drop (" + String.format("%.2f", tps[0]) + "). Starting emergency restart.");
                                 setCountdown(emergencySec);
                                 lowTpsDrops = 0;
                             }
@@ -354,7 +354,7 @@ public class RestartManager implements Listener {
         int activeOnline = AfkHook.getActiveOnlineCount(ignoreAfkPlayers);
         stop();
 
-        sendDiscordHook("restarting-now", "0 сек.", "color-restart", activeOnline);
+        sendDiscordHook("restarting-now", formatTime(0), "color-restart", activeOnline);
 
         if (soundsEnabled && finalSound != null) {
             for (Player player : Bukkit.getOnlinePlayers()) {
@@ -363,7 +363,7 @@ public class RestartManager implements Listener {
         }
 
         preCommands.forEach(cmd -> Bukkit.dispatchCommand(Bukkit.getConsoleSender(), cmd));
-        TextAdapter.kickAll(plugin.msg("kick-message", "0 сек."));
+        TextAdapter.kickAll(plugin.msg("kick-message", formatTime(0)));
 
         SchedulerAdapter.runLater(plugin, Bukkit::shutdown, 10L);
     }
@@ -391,13 +391,18 @@ public class RestartManager implements Listener {
     }
 
     public String formatTime(int sec) {
+        var msgCfg = plugin.getMessagesConfig();
+        String hUnit = msgCfg.getString("time-format.hours", "h ");
+        String mUnit = msgCfg.getString("time-format.minutes", "m ");
+        String sUnit = msgCfg.getString("time-format.seconds", "s");
+
         int h = sec / 3600;
         int m = (sec % 3600) / 60;
         int s = sec % 60;
         StringBuilder sb = new StringBuilder();
-        if (h > 0) sb.append(h).append(" ч. ");
-        if (m > 0) sb.append(m).append(" мин. ");
-        if (s > 0 || sb.length() == 0) sb.append(s).append(" сек.");
+        if (h > 0) sb.append(h).append(hUnit);
+        if (m > 0) sb.append(m).append(mUnit);
+        if (s > 0 || sb.length() == 0) sb.append(s).append(sUnit);
         return sb.toString().trim();
     }
 
@@ -413,7 +418,7 @@ public class RestartManager implements Listener {
         try {
             return Sound.valueOf(name.toUpperCase(Locale.ROOT));
         } catch (Exception e) {
-            plugin.getLogger().warning("Неизвестный звук в sounds.yml: " + name);
+            plugin.getLogger().warning("Unknown sound in sounds.yml: " + name);
             return null;
         }
     }
