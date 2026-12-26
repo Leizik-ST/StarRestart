@@ -1,75 +1,115 @@
-# ============================================================================== 
-#                          StarRestart — Главный конфиг                                  
-#          Все параметры снабжены пояснениями для быстрой настройки              
-# ============================================================================== 
+# ============================================================================ #
+#                                                                              #
+#                        ★ StarRestart — Configuration ★                      #
+#             Lightweight & High-Performance Auto-Restart Plugin               #
+#                                                                              #
+# ============================================================================ #
 
-# [1] РАСПИСАНИЕ ПЛАНОВЫХ ПЕРЕЗАГРУЗОК
-# Указывается точное время по часам вашей серверной машины (24-часовой формат ЧЧ:ММ:СС).
+# ---------------------------------------------------------------------------- #
+#  [0] LOCALIZATION                                                            #
+# ---------------------------------------------------------------------------- #
+# Select the active language file from the plugin folder:
+#  • "en" -> messages_en.yml (English)
+#  • "ru" -> messages_ru.yml (Russian)
+language: "en"
+
+
+# ---------------------------------------------------------------------------- #
+#  [1] RESTART SCHEDULE                                                        #
+# ---------------------------------------------------------------------------- #
+# Exact server machine times in 24-hour format (HH:mm:ss).
 schedule:
   - "04:00:00"
   - "16:00:00"
 
-# [2] ИНТЕРВАЛЫ ОПОВЕЩЕНИЙ
-# За сколько секунд до рестарта отправлять сообщение в чат и проигрывать звук.
-# 1800 = 30 мин, 900 = 15 мин, 600 = 10 мин, 300 = 5 мин, 60 = 1 мин.
+
+# ---------------------------------------------------------------------------- #
+#  [2] NOTIFICATION INTERVALS                                                  #
+# ---------------------------------------------------------------------------- #
+# Seconds before restart to broadcast a chat alert and play the tick sound.
+# Reference: 1800 = 30m | 900 = 15m | 600 = 10m | 300 = 5m | 60 = 1m
 notify-intervals: [1800, 900, 600, 300, 120, 60, 30, 15, 10, 5, 4, 3, 2, 1]
 
-# [3] УМНАЯ ОТСРОЧКА ПРИ ВЫСОКОМ ОНЛАЙНЕ (SMART DELAY)
-# Если подошло время рестарта, но на сервере много активных игроков — плагин перенесет рестарт.
+
+# ---------------------------------------------------------------------------- #
+#  [3] SMART DELAY (PEAK ONLINE PROTECTION)                                    #
+# ---------------------------------------------------------------------------- #
+# Automatically postpones scheduled restarts when active player count is high.
 smart-delay:
-  enabled: false             # Включить функцию? (true / false)
-  min-players-to-delay: 200  # При каком количестве игроков откладывать рестарт
-  ignore-afk-players: true   # Не считать игроков в AFK (автоматически поддерживает EssentialsX и CMI)
-  delay-seconds: 900         # На сколько секунд переносить рестарт (900 = 15 минут)
-  max-delays: 2              # Максимум переносов подряд (защита от утечки памяти при вечном пике онлайна)
+  enabled: false             # Enable smart delay? (true / false)
+  min-players-to-delay: 200  # Minimum online players required to postpone restart
+  ignore-afk-players: true   # Exclude AFK players (supports EssentialsX & CMI)
+  delay-seconds: 900         # Delay duration in seconds (900 = 15 minutes)
+  max-delays: 2              # Max consecutive delays before forcing a restart
 
-# [4] ЗАЩИТА ПО TPS (ЭКСТРЕННЫЙ РЕСТАРТ ПРИ ЛАГАХ)
-# Если сервер начал сильно лагать, плагин сам запустит обратный отсчет и перезагрузит его.
+
+# ---------------------------------------------------------------------------- #
+#  [4] TPS WATCHDOG (EMERGENCY LAG RESTART)                                    #
+# ---------------------------------------------------------------------------- #
+# Triggers an emergency countdown if the server suffers from severe TPS drops.
 tps-monitor:
-  enabled: true              # Включить мониторинг TPS? (Работает на Paper/Purpur/Leaf/Folia)
-  startup-grace-seconds: 180 # Сколько секунд после запуска сервера НЕ проверять TPS (время на прогрузку сервера)
-  min-tps: 14.5              # Порог TPS, ниже которого состояние считается критическим (норма = 20.0)
-  check-interval-seconds: 30 # Раз в сколько секунд проверять TPS
-  consecutive-drops: 4       # Сколько проверок подряд TPS должен быть низким для запуска рестарта (4 * 30с = 2 мин лагов)
-  countdown-seconds: 120     # На сколько секунд запустить таймер рестарта при срабатывании защиты
+  enabled: true              # Enable TPS monitoring? (Paper / Purpur / Leaf / Folia)
+  startup-grace-seconds: 180 # Seconds after boot to ignore TPS checks (chunk loading)
+  min-tps: 14.5              # Critical TPS threshold (healthy server = 20.0)
+  check-interval-seconds: 30 # Interval between TPS checks (in seconds)
+  consecutive-drops: 4       # Low-TPS checks in a row needed to trigger (4 * 30s = 2m)
+  countdown-seconds: 120     # Emergency countdown duration (in seconds)
 
-# [5] ПОЛОСА ПРОГРЕССА СВЕРХУ ЭКРАНА (BOSSBAR)
-# Поддерживает полноценные градиенты MiniMessage из файла messages.yml.
+
+# ---------------------------------------------------------------------------- #
+#  [5] BOSSBAR DISPLAY                                                         #
+# ---------------------------------------------------------------------------- #
+# Supports full MiniMessage gradients from your active messages file.
 bossbar:
-  enabled: true              # Показывать BossBar перед рестартом?
-  show-from-seconds: 300     # За сколько секунд до рестарта появится полоска (300 = за 5 минут)
-  color: "RED"               # Цвет полоски: RED, BLUE, GREEN, YELLOW, PURPLE, PINK, WHITE
-  style: "NOTCHED_10"        # Деления на полоске: PROGRESS (сплошная), NOTCHED_6, NOTCHED_10, NOTCHED_12, NOTCHED_20
+  enabled: true              # Show BossBar countdown?
+  show-from-seconds: 300     # Seconds before restart to show BossBar (300 = 5m)
+  color: "RED"               # Colors: RED, BLUE, GREEN, YELLOW, PURPLE, PINK, WHITE
+  style: "NOTCHED_10"        # Styles: PROGRESS, NOTCHED_6, NOTCHED_10, NOTCHED_12, NOTCHED_20
 
-# [6] КРУПНЫЙ ТЕКСТ ПО ЦЕНТРУ ЭКРАНА (TITLE / SUBTITLE)
+
+# ---------------------------------------------------------------------------- #
+#  [6] SCREEN TITLES (TITLE & SUBTITLE)                                        #
+# ---------------------------------------------------------------------------- #
 titles:
-  enabled: true              # Показывать Title в финальные секунды?
-  show-from-seconds: 5       # За сколько секунд до рестарта начать показывать Title
+  enabled: true              # Show large screen titles in the final seconds?
+  show-from-seconds: 5       # Seconds before restart to start showing titles
 
-# [7] ПЕРЕНАПРАВЛЕНИЕ ИГРОКОВ В ЛОББИ (ДЛЯ СВЯЗОК BUNGEECORD / VELOCITY)
-# Чтобы игроков не кикало в главное меню при рестарте режима, их можно заранее перекинуть в хаб.
+
+# ---------------------------------------------------------------------------- #
+#  [7] FALLBACK SERVER (BUNGEECORD / VELOCITY)                                 #
+# ---------------------------------------------------------------------------- #
+# Transfers players to a hub/lobby right before shutdown instead of kicking them.
 fallback:
-  enabled: false             # Включить переброс игроков перед выключением?
-  server-name: "lobby"       # Точное название сервера из конфига BungeeCord / Velocity
-  seconds-before: 3          # За сколько секунд до выключения отправить игроков в лобби
+  enabled: false             # Enable fallback server transfer?
+  server-name: "lobby"       # Exact target server name from BungeeCord / Velocity config
+  seconds-before: 3          # Seconds before shutdown to transfer players
 
-# [8] КОМАНДЫ ПЕРЕД ВЫКЛЮЧЕНИЕМ СЕРВЕРА
-# Выполняются от имени консоли прямо перед тем, как сервер начнет сохранять чанки и выключаться.
+
+# ---------------------------------------------------------------------------- #
+#  [8] PRE-RESTART COMMANDS                                                    #
+# ---------------------------------------------------------------------------- #
+# Console commands executed right BEFORE saving worlds and shutting down.
 pre-restart-commands:
   - "save-all flush"
 
-# [9] КОМАНДЫ ПОСЛЕ ВКЛЮЧЕНИЯ СЕРВЕРА
-# Выполняются автоматически через заданное время после того, как сервер снова запустился.
-post-restart-commands:
-  enabled: false             # Включить выполнение команд после старта?
-  delay-seconds: 5           # Через сколько секунд после запуска плагина выполнить команды
-  commands:
-    - "say Сервер успешно перезагружен и готов к игре!"
 
-# [10] УВЕДОМЛЕНИЯ В DISCORD (WEBHOOK)
-# Отправляет красивые карточки (Embed) в канал Discord без нагрузки на сервер.
+# ---------------------------------------------------------------------------- #
+#  [9] POST-RESTART COMMANDS                                                   #
+# ---------------------------------------------------------------------------- #
+# Console commands executed automatically AFTER the server boots back up.
+post-restart-commands:
+  enabled: false             # Enable post-restart commands?
+  delay-seconds: 5           # Seconds after plugin startup to run commands
+  commands:
+    - "say Server has restarted and is ready!"
+
+
+# ---------------------------------------------------------------------------- #
+#  [10] DISCORD WEBHOOK                                                        #
+# ---------------------------------------------------------------------------- #
+# Sends asynchronous embed notifications to Discord with zero main-thread lag.
 discord-webhook:
-  enabled: false             # Включить отправку в Discord?
-  url: ""                    # Ссылка на вебхук (Настройки канала -> Интеграции -> Вебхуки -> Копировать URL)
-  notify-on-start: true      # Писать в Discord, когда админ или TPS-защита запускает таймер рестарта
-  notify-on-restart: true    # Писать в Discord в момент самого выключения сервера
+  enabled: false             # Enable Discord webhook notifications?
+  url: ""                    # Webhook URL (Channel Settings -> Integrations -> Webhooks)
+  notify-on-start: true      # Notify when an admin or TPS Watchdog starts a timer
+  notify-on-restart: true    # Notify right when the server shuts down
