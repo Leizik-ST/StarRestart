@@ -9,11 +9,11 @@ description: High-performance automatic server restart plugin.
 
 commands:
   starrestart:
-    description: Управление авторестартом сервера
+    description: Manage server auto-restart
     permission: starrestart.admin
     aliases: [sr, srestart, autorestart]
 
 permissions:
   starrestart.admin:
-    description: Полный доступ к командам StarRestart
+    description: Full access to StarRestart commands
     default: op
